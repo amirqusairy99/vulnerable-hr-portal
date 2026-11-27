@@ -14,11 +14,11 @@ class Badge extends Component
     public function classes(): string
     {
         return match ($this->tone) {
-            'success' => 'bg-success-soft text-success',
-            'warning' => 'bg-warning-soft text-warning',
-            'danger' => 'bg-danger-soft text-danger',
-            'info' => 'bg-primary-soft text-primary',
-            default => 'bg-neutral-soft text-muted',
+            'success' => 'border-success-line bg-success-soft text-success',
+            'warning' => 'border-warning-line bg-warning-soft text-warning',
+            'danger' => 'border-danger-line bg-danger-soft text-danger',
+            'info' => 'border-primary/25 bg-primary-soft text-primary',
+            default => 'border-line bg-neutral-soft text-muted',
         };
     }
 
