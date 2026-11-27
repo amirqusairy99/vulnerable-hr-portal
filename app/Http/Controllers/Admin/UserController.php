@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -43,7 +42,6 @@ class UserController extends Controller
             'manager_id' => ['nullable', 'exists:users,id'],
         ]);
 
-        $data['password'] = Hash::make($data['password']);
         $data['email_verified_at'] = now();
 
         User::create($data);

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
@@ -69,7 +68,7 @@ class UserSeeder extends Seeder
             User::create([
                 'name' => $name,
                 'email' => $email,
-                'password' => Hash::make(self::PASSWORD),
+                'password' => self::PASSWORD,
                 'role' => $role,
                 'manager_id' => $manager?->id,
                 'department' => $department,

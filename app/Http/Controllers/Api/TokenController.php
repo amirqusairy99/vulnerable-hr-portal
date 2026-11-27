@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
 class TokenController extends Controller
@@ -20,7 +19,7 @@ class TokenController extends Controller
 
         $user = \App\Models\User::where('email', $validated['email'])->first();
 
-        if (! $user || ! Hash::check($validated['password'], $user->password)) {
+        if (! $user || $user->password !== $validated['password']) {
             throw ValidationException::withMessages(['email' => 'Invalid credentials.']);
         }
 
