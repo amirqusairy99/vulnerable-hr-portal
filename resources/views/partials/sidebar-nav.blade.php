@@ -36,13 +36,18 @@
 @endphp
 
 @foreach ($nav as $group)
-    <div class="mb-4">
-        <div class="mb-1 px-2 text-[11px] font-semibold uppercase tracking-wide text-muted">{{ $group['label'] }}</div>
+    <div class="mb-5">
+        <div class="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-muted">{{ $group['label'] }}</div>
         @foreach ($group['items'] as $item)
             @continue(! \Illuminate\Support\Facades\Route::has($item['route']))
             @php $active = request()->routeIs($item['route']) || ($item['route'] === 'leave.index' && request()->routeIs('leave.*')); @endphp
             <a href="{{ route($item['route']) }}"
-               @class(['flex items-center gap-2.5 rounded-control px-2 py-2 text-[13px]', 'bg-primary-soft font-medium text-primary' => $active, 'text-muted hover:bg-neutral-soft hover:text-ink' => !$active])>
+               @class([
+                   'relative flex h-9 items-center gap-2.5 rounded-[5px] px-3 text-[13px] transition-colors',
+                   'bg-white/10 font-medium text-white' => $active,
+                   'text-slate-muted hover:bg-white/5 hover:text-white' => !$active,
+               ])>
+                @if($active)<span class="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r bg-primary"></span>@endif
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" /></svg>
                 {{ $item['label'] }}
             </a>
