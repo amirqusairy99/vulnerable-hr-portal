@@ -13,24 +13,17 @@ class DirectoryController extends Controller
         $query = User::query()->where('role', '!=', 'admin');
 
         if ($search = $request->string('q')->trim()->toString()) {
-            $query->where(function ($builder) use ($search) {
-                $builder->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('department', 'like', "%{$search}%")
-                    ->orWhere('position', 'like', "%{$search}%");
-            });
+            $query->whereRaw("(name like '%{$search}%' or email like '%{$search}%' or department like '%{$search}%' or position like '%{$search}%')");
         }
 
         if ($department = $request->string('department')->trim()->toString()) {
             $query->where('department', $department);
         }
 
-        $allowedSorts = ['name', 'email', 'department', 'position', 'hire_date'];
         $sort = $request->string('sort')->toString();
-        $sort = in_array($sort, $allowedSorts, true) ? $sort : 'name';
         $direction = $request->string('direction')->toString() === 'desc' ? 'desc' : 'asc';
 
-        $users = $query->orderBy($sort, $direction)->paginate(15)->withQueryString();
+        $users = $query->orderByRaw("{$sort} {$direction}")->paginate(15)->withQueryString();
 
         return view('directory.index', [
             'users' => $users,
