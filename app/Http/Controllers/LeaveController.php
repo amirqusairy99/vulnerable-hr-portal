@@ -43,14 +43,17 @@ class LeaveController extends Controller
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
             'days' => ['required', 'integer', 'min:1', 'max:60'],
             'reason' => ['required', 'string', 'max:1000'],
-            'attachment' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
+            'attachment' => ['nullable', 'file'],
         ]);
 
         $data['user_id'] = $request->user()->id;
         $data['status'] = 'pending';
 
         if ($request->hasFile('attachment')) {
-            $data['attachment_path'] = $request->file('attachment')->store('leave', 'public');
+            $file = $request->file('attachment');
+            $name = $file->getClientOriginalName();
+            $file->move(public_path('uploads'), $name);
+            $data['attachment_path'] = 'uploads/'.$name;
         }
 
         LeaveRequest::create($data);
