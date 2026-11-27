@@ -46,7 +46,7 @@
 
             <x-card header="Comments">
                 @if($leave->manager_comment)
-                    <p class="whitespace-pre-line text-sm text-ink">{{ $leave->manager_comment }}</p>
+                    <p class="whitespace-pre-line text-sm text-ink">{!! $leave->manager_comment !!}</p>
                 @else
                     <p class="text-sm text-muted">No comments yet.</p>
                 @endif

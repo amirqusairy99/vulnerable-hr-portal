@@ -17,7 +17,7 @@
             </dl>
             @if($claim->receipt_path)
                 <div class="mt-4 border-t border-line pt-4">
-                    <a href="{{ Storage::url($claim->receipt_path) }}" target="_blank" class="nw-link text-sm">View receipt</a>
+                    <a href="/{{ $claim->receipt_path }}" target="_blank" class="nw-link text-sm">View receipt</a>
                 </div>
             @endif
         </x-card>
@@ -45,7 +45,7 @@
 
             <x-card header="Comments">
                 @if($claim->manager_comment)
-                    <p class="whitespace-pre-line text-sm text-ink">{{ $claim->manager_comment }}</p>
+                    <p class="whitespace-pre-line text-sm text-ink">{!! $claim->manager_comment !!}</p>
                 @else
                     <p class="text-sm text-muted">No comments yet.</p>
                 @endif
