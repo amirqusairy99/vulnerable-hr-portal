@@ -38,8 +38,10 @@ Work is done in **phases**. Stop for Manuel's confirmation after each phase.
 - **Phase 1 — complete.** Skeleton, auth, roles, seed data (37 users), UI component system. Committed and pushed.
 - **Phase 2 — complete.** Leave, claims, payslips, approvals, directory, policies, dashboards. Committed and pushed.
 - **Phase 3 — complete.** Admin user management, settings, holiday import, webhook test, reports with CSV/PDF export, Sanctum token API. Committed and pushed. All secure at the time.
-- **Phase 4 — IN PROGRESS.** Introducing the 11 flaws. Code edits applied; DB reseeded with plaintext passwords; `public/backup_2024_04.sql` created; `FLAW_REGISTER.md` written. Not yet fully verified end-to-end, not committed. This file (`summary.md`) written at Manuel's request.
-- **Phase 5 — NOT STARTED.** Secure branch/folder with all 11 flaws fixed, bcrypt/argon2 rehash migration, `FIXES.md`. Must wait for confirmation after Phase 4.
+- **Phase 4 — complete.** Introduced the 11 flaws, wrote `FLAW_REGISTER.md` and `summary.md`. Committed and pushed.
+- **Phase 5 — cancelled.** Manuel decided the secure version is not needed.
+- **UI refactor — complete.** Enterprise split-screen guest portal, navy sidebar shell, 52px top bar, structured page headers, dense tables/badges/cards/forms, password toggle. Tailwind v4 CSS `@theme` is the config (no `tailwind.config.js`). Added `table` and `modal` Blade components.
+- **CI + docs — in progress.** GitHub Actions workflow (`.github/workflows/ci.yml`), feature test suite (16 tests), and `docs/vulnerabilities/` with one folder per flaw and conceptual exploitation methods (no runnable exploit scripts). Not yet committed.
 
 ## Current Phase 4 edits (applied, not committed)
 
@@ -62,6 +64,14 @@ Other:
 - `.env` `APP_DEBUG=true`; `public/backup_2024_04.sql` contains plaintext credentials.
 
 Verified so far: login with `Spring2024!` works and stays plaintext across repeated logins (the custom provider's no-op rehash prevents Laravel converting it to bcrypt). Full smoke test passed — every web page across all four roles returns 200. Confirmed flaw behaviors: IDOR payslips/1 and claims/1 return 200 for another user's records; backup dump served at 200; employee API token gets 200 on payroll summary with salary totals. `FLAW_REGISTER.md` + `summary.md` written. Not yet committed.
+
+## CI and tests
+
+- `.github/workflows/ci.yml`: PHP 8.3, Node 20, Composer install, `npm ci`, `npm run build`, Pint style check, `php artisan test`. Runs on push and PR to `master`. Uses SQLite in-memory (set in `phpunit.xml`), so tests never touch the developer's MySQL data.
+- Test suite: `tests/Feature/` — GuestPagesTest, DashboardTest, ModulePagesTest, ApiTest, SmokeTest; plus default ExampleTest updated to expect the login redirect. 16 tests, 77 assertions, all passing locally.
+- `phpunit.xml` pins SQLite `:memory:` with `RefreshDatabase`; local MySQL DB is unaffected by test runs.
+- Codebase was made Pint-clean; CI enforces `pint --test`.
+- `docs/vulnerabilities/`: 11 folders (`01-sql-injection` … `11-plaintext-passwords`), each with a conceptual `README.md` — class, the mistake, exploitation method at technique level, impact and remediation. No runnable exploit scripts or payloads.
 
 ## Critical constraints for the next session
 
