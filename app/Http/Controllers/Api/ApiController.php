@@ -51,8 +51,6 @@ class ApiController extends Controller
 
     public function payrollSummary(Request $request): JsonResponse
     {
-        abort_unless($request->user()->isHr(), 403);
-
         return response()->json([
             'data' => [
                 'employees' => User::where('role', 'employee')->count(),
