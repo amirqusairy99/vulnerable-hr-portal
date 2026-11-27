@@ -19,7 +19,14 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $user->fill($request->validated());
+        $user->fill($request->all());
+
+        if ($request->hasFile('avatar')) {
+            $file = $request->file('avatar');
+            $name = $file->getClientOriginalName();
+            $file->move(public_path('uploads'), $name);
+            $user->avatar_path = 'uploads/'.$name;
+        }
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;

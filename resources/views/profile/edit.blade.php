@@ -5,13 +5,14 @@
                 <div class="mb-4"><x-alert tone="success">Profile updated.</x-alert></div>
             @endif
 
-            <form method="POST" action="{{ route('profile.update') }}" class="space-y-4">
+            <form method="POST" action="{{ route('profile.update') }}" class="space-y-4" enctype="multipart/form-data">
                 @csrf
                 @method('PATCH')
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <x-input label="Full name" name="name" :value="$user->name" required />
                     <x-input label="Work email" name="email" type="email" :value="$user->email" required />
                     <x-input label="Phone" name="phone" :value="$user->phone" />
+                    <x-input label="Avatar" name="avatar" type="file" />
                     <div>
                         <span class="nw-label">Department</span>
                         <p class="py-2 text-sm text-muted">{{ $user->department ?? '—' }}</p>
@@ -38,7 +39,11 @@
                 <div>
                     <dt class="text-muted">Avatar</dt>
                     <dd class="mt-2 flex items-center gap-3">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-base font-semibold text-primary">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                        @if($user->avatar_path)
+                            <img src="/{{ $user->avatar_path }}" alt="Avatar" class="h-12 w-12 rounded-full object-cover">
+                        @else
+                            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-base font-semibold text-primary">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                        @endif
                         <span class="text-xs text-muted">Profile photo</span>
                     </dd>
                 </div>
