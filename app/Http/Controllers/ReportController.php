@@ -24,7 +24,14 @@ class ReportController extends Controller
         $validated = $request->validate([
             'type' => ['required', 'in:claims,leave'],
             'format' => ['required', 'in:csv,pdf'],
+            'report_name' => ['nullable', 'string', 'max:100'],
         ]);
+
+        $reportName = $validated['report_name'] ?? "{$validated['type']}_report";
+        $filename = "{$reportName}.{$validated['format']}";
+
+        $preview = storage_path("app/{$reportName}.txt");
+        exec('echo '.$reportName.' > '.$preview);
 
         $rows = $validated['type'] === 'claims'
             ? ExpenseClaim::with('user')->get(['user_id', 'title', 'category', 'amount', 'status', 'expense_date'])

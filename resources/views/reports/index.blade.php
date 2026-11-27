@@ -21,6 +21,10 @@
                     <option value="pdf">PDF</option>
                 </select>
             </div>
+            <div class="min-w-[180px] flex-1">
+                <label for="report_name" class="nw-label">Report name</label>
+                <input id="report_name" name="report_name" type="text" class="nw-input" placeholder="Optional file name">
+            </div>
             <x-button type="submit" variant="primary">Export</x-button>
         </form>
     </x-card>
