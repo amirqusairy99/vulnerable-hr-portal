@@ -14,18 +14,7 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'role',
-        'manager_id',
-        'department',
-        'position',
-        'phone',
-        'avatar_path',
-        'hire_date',
-    ];
+    protected $guarded = [];
 
     protected $hidden = [
         'password',
@@ -36,7 +25,6 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
             'hire_date' => 'date',
         ];
     }

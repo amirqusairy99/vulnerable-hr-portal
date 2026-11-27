@@ -17,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'can' => \Illuminate\Auth\Middleware\Authorize::class,
         ]);
     })
+    ->withProviders([
+        \App\Providers\AuthProvider::class,
+    ])
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
