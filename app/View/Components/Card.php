@@ -9,6 +9,10 @@ use Illuminate\View\Component;
 
 class Card extends Component
 {
+    public function __construct(
+        public string $header = '',
+    ) {}
+
     public function render(): View
     {
         return view('components.card');
