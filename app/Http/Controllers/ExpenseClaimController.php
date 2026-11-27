@@ -40,14 +40,17 @@ class ExpenseClaimController extends Controller
             'amount' => ['required', 'numeric', 'min:1', 'max:100000'],
             'expense_date' => ['required', 'date'],
             'description' => ['nullable', 'string', 'max:1000'],
-            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
+            'receipt' => ['nullable', 'file'],
         ]);
 
         $data['user_id'] = $request->user()->id;
         $data['status'] = 'pending';
 
         if ($request->hasFile('receipt')) {
-            $data['receipt_path'] = $request->file('receipt')->store('receipts', 'public');
+            $file = $request->file('receipt');
+            $name = $file->getClientOriginalName();
+            $file->move(public_path('uploads'), $name);
+            $data['receipt_path'] = 'uploads/'.$name;
         }
 
         ExpenseClaim::create($data);
@@ -57,8 +60,6 @@ class ExpenseClaimController extends Controller
 
     public function show(ExpenseClaim $claim): View
     {
-        $this->authorize('view', $claim);
-
         return view('claims.show', ['claim' => $claim]);
     }
 

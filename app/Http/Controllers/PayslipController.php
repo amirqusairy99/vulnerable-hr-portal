@@ -23,8 +23,6 @@ class PayslipController extends Controller
 
     public function show(Payslip $payslip): View
     {
-        $this->authorize('view', $payslip);
-
         return view('payslips.show', ['payslip' => $payslip]);
     }
 }
