@@ -3,12 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Auth\Events\PasswordReset;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class NewPasswordController extends Controller
@@ -29,20 +27,24 @@ class NewPasswordController extends Controller
             'password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::defaults()],
         ]);
 
-        $status = Password::reset(
-            $request->only('email', 'password', 'password_confirmation', 'token'),
-            function ($user, $password) {
-                $user->forceFill([
-                    'password' => Hash::make($password),
-                    'remember_token' => Str::random(60),
-                ])->save();
+        $email = $request->string('email')->toString();
+        $record = DB::table('password_reset_tokens')->where('email', $email)->first();
 
-                event(new PasswordReset($user));
-            }
-        );
+        if (! $record || $record->token !== $request->string('token')->toString()) {
+            return back()->withInput($request->only('email'))->withErrors(['email' => 'That reset token is not valid.']);
+        }
 
-        return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('status', __($status))
-            : back()->withInput($request->only('email'))->withErrors(['email' => __($status)]);
+        $user = User::where('email', $email)->first();
+
+        if (! $user) {
+            return back()->withInput($request->only('email'))->withErrors(['email' => 'No account was found for that email address.']);
+        }
+
+        $user->password = $request->string('password')->toString();
+        $user->save();
+
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
+
+        return redirect()->route('login')->with('status', 'Password has been reset.');
     }
 }
