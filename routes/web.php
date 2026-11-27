@@ -72,4 +72,3 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/webhook/test', [SettingsController::class, 'testWebhook'])->name('admin.webhook.test');
     });
 });
-

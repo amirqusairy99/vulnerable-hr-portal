@@ -12,6 +12,7 @@ class LeaveRequest extends Model
     use HasFactory;
 
     public const TYPES = ['Annual', 'Sick', 'Hospitalisation', 'Emergency', 'Unpaid'];
+
     public const STATUSES = ['pending', 'approved', 'rejected', 'cancelled'];
 
     protected $fillable = [

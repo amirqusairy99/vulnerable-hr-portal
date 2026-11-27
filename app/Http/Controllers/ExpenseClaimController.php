@@ -11,6 +11,7 @@ use Illuminate\View\View;
 class ExpenseClaimController extends Controller
 {
     use AuthorizesRequests;
+
     public function index(Request $request): View
     {
         $user = $request->user();

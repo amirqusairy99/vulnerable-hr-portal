@@ -10,6 +10,7 @@ use Illuminate\View\View;
 class PayslipController extends Controller
 {
     use AuthorizesRequests;
+
     public function index(Request $request): View
     {
         $query = Payslip::with('user')->orderByDesc('period');

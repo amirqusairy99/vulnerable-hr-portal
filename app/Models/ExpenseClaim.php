@@ -12,6 +12,7 @@ class ExpenseClaim extends Model
     use HasFactory;
 
     public const CATEGORIES = ['Travel', 'Meals', 'Parking/Toll', 'Client Entertainment', 'Other'];
+
     public const STATUSES = ['pending', 'approved', 'rejected', 'draft'];
 
     protected $fillable = [

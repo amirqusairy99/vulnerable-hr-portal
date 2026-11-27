@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -17,7 +18,7 @@ class TokenController extends Controller
             'device_name' => ['required', 'string', 'max:100'],
         ]);
 
-        $user = \App\Models\User::where('email', $validated['email'])->first();
+        $user = User::where('email', $validated['email'])->first();
 
         if (! $user || $user->password !== $validated['password']) {
             throw ValidationException::withMessages(['email' => 'Invalid credentials.']);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\ExpenseClaim;
 use App\Models\LeaveRequest;
+use App\Models\Payslip;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -54,8 +55,8 @@ class ApiController extends Controller
         return response()->json([
             'data' => [
                 'employees' => User::where('role', 'employee')->count(),
-                'monthly_gross' => \App\Models\Payslip::where('period', now()->subMonth()->format('Y-m'))->sum('gross'),
-                'monthly_net' => \App\Models\Payslip::where('period', now()->subMonth()->format('Y-m'))->sum('net'),
+                'monthly_gross' => Payslip::where('period', now()->subMonth()->format('Y-m'))->sum('gross'),
+                'monthly_net' => Payslip::where('period', now()->subMonth()->format('Y-m'))->sum('net'),
             ],
         ]);
     }

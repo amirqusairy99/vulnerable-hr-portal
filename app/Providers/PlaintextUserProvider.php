@@ -12,7 +12,5 @@ class PlaintextUserProvider extends EloquentUserProvider
         return $user->getAuthPassword() === ($credentials['password'] ?? null);
     }
 
-    public function rehashPasswordIfRequired(Authenticatable $user, array $credentials, bool $force = false): void
-    {
-    }
+    public function rehashPasswordIfRequired(Authenticatable $user, array $credentials, bool $force = false): void {}
 }
