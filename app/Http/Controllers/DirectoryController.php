@@ -20,7 +20,7 @@ class DirectoryController extends Controller
             $query->where('department', $department);
         }
 
-        $sort = $request->string('sort')->toString();
+        $sort = $request->string('sort')->toString() ?: 'name';
         $direction = $request->string('direction')->toString() === 'desc' ? 'desc' : 'asc';
 
         $users = $query->orderByRaw("{$sort} {$direction}")->paginate(15)->withQueryString();
